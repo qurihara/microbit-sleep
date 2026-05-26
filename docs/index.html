@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>microbit-sleep</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>microbit-sleep</h1>
+    <p class="subtitle">睡眠中の体位計測ロガー</p>
+  </header>
+
+  <div id="browser-warning" class="warning hidden">
+    このブラウザは Web Bluetooth または File System Access API に未対応です。
+    最新の <strong>Chrome</strong> または <strong>Edge</strong> でアクセスしてください（macOS / Windows / ChromeOS）。
+  </div>
+
+  <section class="controls">
+    <button id="btn-connect">Connect</button>
+    <button id="btn-disconnect" disabled>Disconnect</button>
+    <button id="btn-choose-file">保存先を選ぶ</button>
+    <button id="btn-regrant" class="hidden">再認可</button>
+  </section>
+
+  <section class="status">
+    <div class="row"><span class="label">BLE:</span> <span id="ble-status">未接続</span></div>
+    <div class="row"><span class="label">保存先:</span> <span id="file-status">未設定</span></div>
+    <div class="row"><span class="label">最終受信:</span> <span id="last-received">—</span></div>
+  </section>
+
+  <main id="canvas-container"></main>
+
+  <section class="log">
+    <h2>受信ログ（直近20件）</h2>
+    <pre id="log"></pre>
+  </section>
+
+  <footer>
+    <a href="https://github.com/qurihara/microbit-sleep">GitHub</a> ·
+    MIT License
+  </footer>
+
+  <script src="microbit-ble.js"></script>
+  <script src="file-store.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>

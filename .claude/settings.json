@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /Users/kurihara/Dropbox/dev/microbit-sleep && if [ -n \"$(git status --porcelain)\" ]; then git add -A && git commit -m \"auto: update by Claude Code\" >/dev/null 2>&1 && git push >/dev/null 2>&1; fi; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

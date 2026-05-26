@@ -3,3 +3,4 @@ Thumbs.db
 *.log
 sleep_log.csv
 sleep_log*.csv
+.claude/settings.local.json
